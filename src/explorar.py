@@ -13,3 +13,12 @@ print(es.shape)                # (linhas, colunas)
 print(es.head())               # primeiras 5 linhas
 print(es.isna().sum())         # vazios por coluna
 print(es["CO_ENTIDADE"].duplicated().sum())
+
+todas_es = df[df["SG_UF"] == "ES"]
+
+# situação de funcionamento x internet vazia
+print(pd.crosstab(todas_es["TP_SITUACAO_FUNCIONAMENTO"],
+                  todas_es["IN_INTERNET"].isna()))
+
+# escolas por município (10 primeiros)
+print(es["NO_MUNICIPIO"].value_counts().head(10))
