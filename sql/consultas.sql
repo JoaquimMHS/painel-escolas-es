@@ -14,3 +14,9 @@ WHERE i.internet = 0
 GROUP BY mu.co_municipio, mu.nome
 ORDER BY sem_internet DESC
 LIMIT 10;
+
+SELECT e.dependencia,
+       ROUND(AVG(i.biblioteca) * 100, 1) AS pct_biblioteca
+FROM escola e
+JOIN infraestrutura i ON i.co_entidade = e.co_entidade
+GROUP BY e.dependencia;
